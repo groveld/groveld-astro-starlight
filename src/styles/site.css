@@ -33,15 +33,17 @@
 }
 /* Kop blijft in beide thema's donkerblauw met een rode rand */
 header.header { padding-block: 0; padding-inline-end: var(--sl-nav-pad-x) !important; background: #091734; border-bottom: 3px solid var(--rood); --sl-color-white: #fff; --sl-color-gray-1: #e6ecf8; --sl-color-gray-2: #c2cee6; --sl-color-gray-3: #92a5ca; --sl-color-gray-5: #4a6295; --sl-color-gray-6: #12264f; --sl-color-black: #0b1a3a; --sl-color-text-accent: #fff; }
-header.header .site-title img { background: #fff; border-radius: 5px; padding: 3px; }
 [aria-current="page"] { --sl-color-text-invert: #fff; }
 [aria-current="page"]:is(#starlight__sidebar a) { background: var(--rood); color: #fff; }
 
-.site-title img { height: 1.9rem; width: auto; }
+.site-title img { height: 2.25rem; width: auto; }
 .site-title { color: var(--sl-color-white); }
 
 .site-title { height: auto; }
 .sl-menu-button { top: calc((var(--balk-hoogte) - var(--sl-menu-button-size)) / 2) !important; }
+
+/* De themaknop staat al in de bovenbalk. */
+.sidebar-pane .themaknop { display: none; }
 
 /* Lopende tekst blijft leesbaar; code gebruikt de volle breedte. */
 .sl-markdown-content > :is(p, ul, ol, blockquote, .starlight-aside):not(.notities) { max-width: var(--tekst); }

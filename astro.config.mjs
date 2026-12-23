@@ -24,11 +24,12 @@ export default defineConfig({
       title: "Groveld",
       description: "Dingen die Martin Groeneveld heeft uitgezocht.",
       locales: { root: { label: "Nederlands", lang: "nl" } },
-      logo: {
-        light: "./src/assets/logo-red.svg",
-        dark: "./src/assets/logo-red.svg",
-        alt: "",
-      },
+      logo: { src: "./src/assets/logo-red.svg", alt: "" },
+      favicon: "/favicon.svg",
+      head: [
+        { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" } },
+        { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
+      ],
       customCss: [
         "@fontsource-variable/atkinson-hyperlegible-next",
         "@fontsource/share-tech-mono",
@@ -37,6 +38,7 @@ export default defineConfig({
       components: {
         Header: "./src/components/Header.astro",
         Hero: "./src/components/Voorpagina.astro",
+        ThemeSelect: "./src/components/ThemeSelect.astro",
         PageTitle: "./src/components/PageTitle.astro",
         MarkdownContent: "./src/components/MarkdownContent.astro",
         Footer: "./src/components/Footer.astro",
