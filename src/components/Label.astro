@@ -1,0 +1,6 @@
+---
+import { statussen } from "../laden";
+interface Props { status: keyof typeof statussen }
+const { status } = Astro.props;
+---
+<span class:list={["tape", status]}>{statussen[status].label}</span>

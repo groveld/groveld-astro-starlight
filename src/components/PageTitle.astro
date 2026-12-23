@@ -1,0 +1,20 @@
+---
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+import Label from "./Label.astro";
+import { statussen } from "../laden";
+const { posted, status, taal } = Astro.locals.starlightRoute.entry.data;
+const datum = posted?.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const uitleg = status && statussen[status].uitleg;
+---
+<div lang={taal}><Default><slot /></Default></div>
+{status && (
+  <div class="notitie-info">
+    <Label status={status} />
+    <span>Opgeborgen op {datum}{taal === "en" && ", in het Engels"}</span>
+    {uitleg && <p>{uitleg}</p>}
+  </div>
+)}
+<style>
+  .notitie-info { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-top: 1rem; color: var(--sl-color-gray-2); }
+  p { flex-basis: 100%; margin: 0; }
+</style>

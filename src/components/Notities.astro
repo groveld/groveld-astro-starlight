@@ -1,0 +1,17 @@
+---
+import { notitiesIn } from "../notities";
+import Label from "./Label.astro";
+interface Props { map: string }
+const notities = await notitiesIn(Astro.props.map);
+---
+<ul class="notities not-content">
+  {notities.map(({ id, data }) => (
+    <li>
+      <a href={`/${id}/`} lang={data.taal}>{data.title}</a>
+      <span class="meta">
+        {data.status && <Label status={data.status} />}
+        <time datetime={data.posted!.toISOString().slice(0, 10)}>{data.posted!.getUTCFullYear()}</time>
+      </span>
+    </li>
+  ))}
+</ul>

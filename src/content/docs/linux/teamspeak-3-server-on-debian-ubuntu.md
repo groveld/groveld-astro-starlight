@@ -1,6 +1,11 @@
 ---
-title: TeamSpeak 3 server on Debian/Ubuntu
-description: Install TeamSpeak 3 on a Ubuntu 10.04 server
+title: "TeamSpeak 3 server on Debian/Ubuntu"
+description: "Install TeamSpeak 3 on a Ubuntu 10.04 server."
+slug: articles/teamspeak-3-server-on-debian-ubuntu
+posted: 2013-11-16
+status: verouderd
+taal: en
+tags: [teamspeak, linux]
 ---
 
 It has been a long time since my last post – I’m sorry for that but I didn’t have the time. Anyway I just installed TeamSpeak 3 on a Ubuntu 10.04 for a friend and want to share that info. Getting TeamSpeak running is mostly not the problem but you don’t want to start it after every boot by hand or run it as root. This Howto shows what I did. I assume that all user actions shown in this howto are performed as root or after executing sudo bash.

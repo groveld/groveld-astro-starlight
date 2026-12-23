@@ -1,0 +1,40 @@
+---
+import { laden, projecten } from "../laden";
+import { notitiesIn } from "../notities";
+import Notities from "./Notities.astro";
+import Tekening from "./Tekening.astro";
+
+const { data } = Astro.locals.starlightRoute.entry;
+const kast = await Promise.all(
+  laden.map(async (lade) => ({ ...lade, aantal: (await notitiesIn(lade.map)).length })),
+);
+const vakken = [
+  ...kast.map((l) => ({ href: `/${l.map}/`, label: l.label, tekening: l.tekening, onder: `${l.aantal} ${l.aantal === 1 ? "notitie" : "notities"}` })),
+  ...projecten.map((p) => ({ href: p.url, label: p.label, tekening: p.tekening, onder: "op GitHub" })),
+  { href: "/contact/", label: "Contact", tekening: "envelop", onder: "stuur een bericht" },
+];
+---
+<div class="voorpagina">
+  <section class="opening">
+    <div class="groet">
+      <h1 id="_top" data-page-title>{data.title}</h1>
+      <p>{data.hero?.tagline}</p>
+    </div>
+    <nav class="kast" aria-label="Laden">
+      {vakken.map((v) => (
+        <a class="lade" href={v.href}>
+          <span class="bak"><Tekening naam={v.tekening} /></span>
+          <span class="etiket"><b>{v.label}</b><small>{v.onder}</small></span>
+        </a>
+      ))}
+    </nav>
+  </section>
+  <section class="inhoud">
+    {kast.map((lade) => (
+      <div class="groep">
+        <h2><a href={`/${lade.map}/`}>{lade.label}</a></h2>
+        <Notities map={lade.map} />
+      </div>
+    ))}
+  </section>
+</div>
