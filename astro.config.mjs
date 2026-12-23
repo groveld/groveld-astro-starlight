@@ -17,7 +17,7 @@ export default defineConfig({
             label: lade.label,
             link: `/${lade.map}/`,
             icon: lade.icon,
-            items: [{ label: "Notities", items: [{ autogenerate: { directory: lade.map } }] }],
+            items: [{ label: lade.label, items: [{ autogenerate: { directory: lade.map } }] }],
           })),
         ),
       ],
@@ -35,6 +35,7 @@ export default defineConfig({
         "./src/styles/site.css",
       ],
       components: {
+        Header: "./src/components/Header.astro",
         Hero: "./src/components/Voorpagina.astro",
         PageTitle: "./src/components/PageTitle.astro",
         MarkdownContent: "./src/components/MarkdownContent.astro",

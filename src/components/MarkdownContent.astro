@@ -1,5 +1,9 @@
 ---
 import Default from "@astrojs/starlight/components/MarkdownContent.astro";
 const { taal } = Astro.locals.starlightRoute.entry.data;
+// Een kader om elke tabel: de tabel vult de breedte en schuift alleen als hij echt niet past.
+const inhoud = (await Astro.slots.render("default"))
+  .replace(/<table(?=[\s>])/g, '<div class="tabel" tabindex="0"><table')
+  .replaceAll("</table>", "</table></div>");
 ---
-<div lang={taal}><Default><slot /></Default></div>
+<div lang={taal}><Default><Fragment set:html={inhoud} /></Default></div>
