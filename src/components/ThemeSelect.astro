@@ -1,0 +1,56 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+---
+<button class="themaknop" type="button" aria-label="Thema wisselen">
+  <Icon name="laptop" class="auto" size="1.25rem" />
+  <Icon name="sun" class="light" size="1.25rem" />
+  <Icon name="moon" class="dark" size="1.25rem" />
+</button>
+{/* Direct uitvoeren, zodat meteen het juiste icoon zichtbaar is. */}
+<script is:inline>
+  (() => {
+    let keuze = "";
+    try { keuze = localStorage.getItem("starlight-theme") || ""; } catch {}
+    document.documentElement.dataset.thema = keuze === "light" || keuze === "dark" ? keuze : "auto";
+  })();
+</script>
+<script>
+  const volgorde = ["auto", "light", "dark"] as const;
+  type Thema = (typeof volgorde)[number];
+  const namen: Record<Thema, string> = { auto: "automatisch", light: "licht", dark: "donker" };
+  const root = document.documentElement;
+  const systeemLicht = matchMedia("(prefers-color-scheme: light)");
+  const knoppen = document.querySelectorAll<HTMLButtonElement>(".themaknop");
+  const huidig = () => (root.dataset.thema as Thema) ?? "auto";
+  const volgende = (thema: Thema) => volgorde[(volgorde.indexOf(thema) + 1) % volgorde.length];
+
+  function toon(thema: Thema) {
+    root.dataset.thema = thema;
+    root.dataset.theme = thema === "auto" ? (systeemLicht.matches ? "light" : "dark") : thema;
+    const tekst = `Thema: ${namen[thema]}. Wissel naar ${namen[volgende(thema)]}.`;
+    knoppen.forEach((knop) => {
+      knop.title = tekst;
+      knop.setAttribute("aria-label", tekst);
+    });
+  }
+
+  toon(huidig());
+  systeemLicht.addEventListener("change", () => toon(huidig()));
+  knoppen.forEach((knop) =>
+    knop.addEventListener("click", () => {
+      const thema = volgende(huidig());
+      toon(thema);
+      // Dezelfde sleutel als Starlight, dat bij het laden het thema hieruit leest.
+      try { localStorage.setItem("starlight-theme", thema === "auto" ? "" : thema); } catch {}
+    }),
+  );
+</script>
+<style>
+  button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; color: inherit; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+  button:hover { background: #ffffff1f; }
+  button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  button :global(svg) { display: none; }
+  :global([data-thema="auto"]) button :global(.auto),
+  :global([data-thema="light"]) button :global(.light),
+  :global([data-thema="dark"]) button :global(.dark) { display: block; }
+</style>
