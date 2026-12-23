@@ -1,0 +1,5 @@
+---
+import Default from "@astrojs/starlight/components/MarkdownContent.astro";
+const { taal } = Astro.locals.starlightRoute.entry.data;
+---
+<div lang={taal}><Default><slot /></Default></div>

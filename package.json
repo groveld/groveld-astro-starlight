@@ -12,9 +12,11 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
-    "@catppuccin/starlight": "^2.1.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/share-tech-mono": "^5.3.1",
     "astro": "^7.5.1",
     "sharp": "^0.35.6",
+    "starlight-sidebar-topics": "^0.9.0",
     "tinacms": "^3.15.2"
   },
   "devDependencies": {

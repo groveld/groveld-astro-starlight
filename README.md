@@ -1,49 +1,33 @@
-# Starlight Starter Kit: Basics
+# groveld.com
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+De kast van Martin Groeneveld: uitgezochte dingen, gemaakt met [Astro](https://astro.build) en [Starlight](https://starlight.astro.build).
 
-```
-npm create astro@latest -- --template starlight
-```
+## Een notitie toevoegen
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Zet een Markdown-bestand in een lade, dus een map in `src/content/docs/`:
 
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```md
+---
+title: Titel van de notitie
+description: Een zin over wat het is
+slug: articles/mijn-notitie
+posted: 2026-12-23
+status: ruw # actueel, ruw, nakijken, verouderd of herinnering
+taal: nl # of en
+tags: [linux]
+---
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+De notitie komt vanzelf op de voorpagina en in de zijbalk van die lade.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+## Een lade toevoegen
 
-Static assets, like favicons, can be placed in the `public/` directory.
+Maak een map met een `index.mdx` (kopieer die van een andere lade) en voeg een regel toe aan `src/laden.ts`. De tekeningen staan in `src/components/Tekening.astro`.
 
-## 🧞 Commands
+## Contactformulier
 
-All commands are run from the root of the project, from a terminal:
+`functions/contact.js` is een Cloudflare Pages Function. Zet in het Pages-project: `TURNSTILE_SECRET_KEY`, `MAILGUN_API_KEY`, `MAILGUN_API_URI`, `MAILGUN_FROM_NAME`, `MAILGUN_FROM_EMAIL`, `MAILGUN_TO_NAME` en `MAILGUN_TO_EMAIL`.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Opdrachten
 
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+`npm run dev` start de site lokaal, `npm run build` bouwt naar `dist/`.

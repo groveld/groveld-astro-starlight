@@ -1,7 +1,8 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import starlightCatppuccin from "@catppuccin/starlight";
+import starlightSidebarTopics from "starlight-sidebar-topics";
+import { laden } from "./src/laden.ts";
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,16 +10,35 @@ export default defineConfig({
   integrations: [
     starlight({
       plugins: [
-        starlightCatppuccin({
-          dark: { flavor: "macchiato", accent: "sky" },
-          light: { flavor: "latte", accent: "sky" },
-        }),
+        // Elke lade is een map in src/content/docs met een eigen zijbalk.
+        // Nieuwe notities en submappen verschijnen vanzelf.
+        starlightSidebarTopics(
+          laden.map((lade) => ({
+            label: lade.label,
+            link: `/${lade.map}/`,
+            icon: lade.icon,
+            items: [{ label: "Notities", items: [{ autogenerate: { directory: lade.map } }] }],
+          })),
+        ),
       ],
       title: "Groveld",
+      description: "Dingen die Martin Groeneveld heeft uitgezocht.",
+      locales: { root: { label: "Nederlands", lang: "nl" } },
       logo: {
         light: "./src/assets/logo-red.svg",
-        dark: "./src/assets/logo-white.svg",
-        replacesTitle: true,
+        dark: "./src/assets/logo-red.svg",
+        alt: "",
+      },
+      customCss: [
+        "@fontsource-variable/atkinson-hyperlegible-next",
+        "@fontsource/share-tech-mono",
+        "./src/styles/site.css",
+      ],
+      components: {
+        Hero: "./src/components/Voorpagina.astro",
+        PageTitle: "./src/components/PageTitle.astro",
+        MarkdownContent: "./src/components/MarkdownContent.astro",
+        Footer: "./src/components/Footer.astro",
       },
       editLink: {
         baseUrl: "https://github.com/groveld/groveld-astro-starlight/edit/main",
@@ -26,13 +46,6 @@ export default defineConfig({
       social: [
         { icon: "github", label: "GitHub", href: "https://github.com/groveld" },
       ],
-      sidebar: [
-        {
-          label: "Articles",
-          autogenerate: { directory: "guides" },
-        },
-      ],
-      lastUpdated: true,
       pagination: false,
     }),
   ],

@@ -43,9 +43,18 @@ export default defineConfig({
           {
             type: "datetime",
             name: "posted",
-            label: "Date Posted",
-            required: true,
+            label: "Uitgezocht op",
           },
+          { type: "string", name: "description", label: "Korte omschrijving" },
+          { type: "string", name: "slug", label: "Adres (bijv. articles/mijn-notitie)" },
+          {
+            type: "string",
+            name: "status",
+            label: "Status",
+            options: ["actueel", "ruw", "nakijken", "verouderd", "herinnering"],
+          },
+          { type: "string", name: "taal", label: "Taal", options: ["nl", "en"] },
+          { type: "string", name: "tags", label: "Tags", list: true },
           {
             type: "rich-text",
             name: "body",
