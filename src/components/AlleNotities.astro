@@ -1,0 +1,12 @@
+---
+import { laden } from "../laden";
+import Notities from "./Notities.astro";
+---
+<section class="inhoud">
+  {laden.map((lade) => (
+    <div class="groep">
+      <h2><a href={`/${lade.map}/`}>{lade.label}</a></h2>
+      <Notities map={lade.map} />
+    </div>
+  ))}
+</section>

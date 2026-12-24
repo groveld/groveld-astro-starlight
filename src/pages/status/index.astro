@@ -1,0 +1,33 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { statuscodes } from "../../statuscodes";
+
+const groepen = [
+  { id: "4xx", titel: "4xx: het ligt aan de vraag", codes: statuscodes.filter(({ code }) => code < 500) },
+  { id: "5xx", titel: "5xx: het ligt aan de server", codes: statuscodes.filter(({ code }) => code >= 500) },
+];
+---
+<StarlightPage
+  frontmatter={{
+    title: "Statuscodes",
+    description: "Alle foutcodes van HTTP, met in gewone taal wat ze betekenen.",
+    template: "splash",
+    tableOfContents: false,
+  }}
+  headings={groepen.map(({ id, titel }) => ({ depth: 2, slug: id, text: titel }))}
+>
+  <p>Een server antwoordt altijd met een nummer. Begint dat met een 4 of een 5, dan ging er iets mis. Dit zijn alle officiële foutcodes; elke code heeft een eigen pagina.</p>
+  {groepen.map(({ id, titel, codes }) => (
+    <>
+      <h2 id={id}>{titel}</h2>
+      <table>
+        <thead><tr><th>Code</th><th>Naam</th><th>In gewone taal</th></tr></thead>
+        <tbody>
+          {codes.map(({ code, naam, titel }) => (
+            <tr><td><a href={`/status/${code}/`}>{code}</a></td><td lang="en">{naam}</td><td>{titel}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))}
+</StarlightPage>
