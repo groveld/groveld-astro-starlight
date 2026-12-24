@@ -1,0 +1,8 @@
+---
+import Statuspagina from "../../components/Statuspagina.astro";
+import { statuscodes } from "../../statuscodes";
+
+export const getStaticPaths = () =>
+  statuscodes.map((status) => ({ params: { code: String(status.code) }, props: { status } }));
+---
+<Statuspagina status={Astro.props.status} />

@@ -1,0 +1,7 @@
+---
+import Voorpagina from "./Voorpagina.astro";
+// Statuspagina's gebruiken de hero alleen om over de volle breedte te lopen; hun inhoud staat in Statuspagina.astro.
+const { id } = Astro.locals.starlightRoute;
+const status = id === "404" || id.startsWith("status/");
+---
+{!status && <Voorpagina />}

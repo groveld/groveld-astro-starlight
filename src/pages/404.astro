@@ -1,0 +1,8 @@
+---
+import AlleNotities from "../components/AlleNotities.astro";
+import Statuspagina from "../components/Statuspagina.astro";
+import { statuscodes } from "../statuscodes";
+---
+<Statuspagina status={statuscodes.find(({ code }) => code === 404)!}>
+  <AlleNotities />
+</Statuspagina>

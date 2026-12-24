@@ -1,0 +1,52 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import type { Statuscode } from "../statuscodes";
+import Statuslade from "./Statuslade.astro";
+interface Props { status: Statuscode }
+const { code, naam, titel, uitleg, voorwerp, opnieuw } = Astro.props.status;
+---
+<StarlightPage
+  frontmatter={{
+    title: `${code}: ${titel}`,
+    description: uitleg,
+    template: "splash",
+    hero: {},
+    pagefind: false,
+    head: [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }],
+  }}
+>
+  <div class="voorpagina not-content">
+    <section class="opening">
+      <div class="melding">
+        <div>
+          <p class="code"><span class="tape" lang="en">{code} {naam}</span></p>
+          <h1 id="_top" data-page-title>{titel}</h1>
+          <p class="uitleg">{uitleg}</p>
+          <p class="acties">
+            {/* Een leeg adres laadt de huidige pagina opnieuw, ook zonder JavaScript. */}
+            {opnieuw && <a class="knop" href="">Probeer opnieuw</a>}
+            <a class:list={{ knop: !opnieuw }} href="/">Naar de voorpagina</a>
+            <a href="/status/">Alle statuscodes</a>
+          </p>
+        </div>
+        <Statuslade code={code} voorwerp={voorwerp} />
+      </div>
+    </section>
+    <slot />
+  </div>
+</StarlightPage>
+<style>
+  .melding { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .melding > :global(svg) { display: block; width: 100%; max-width: 38rem; margin-inline: auto; }
+  p, h1 { margin: 0; }
+  .code .tape { background: var(--rood); }
+  h1 { margin-block: 1rem; font-size: clamp(2.1rem, 5.2vw, 3.75rem); line-height: 1.05; font-weight: 750; color: #fff; text-wrap: balance; }
+  .uitleg { max-width: 36rem; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.5; }
+  .acties { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1.75rem; }
+  a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .knop { padding: .6rem 1.4rem; font-weight: 700; text-decoration: none; background: var(--rood); border-radius: 4px; }
+  .knop:hover { background: var(--kast); }
+  @media (min-width: 56rem) { .melding { grid-template-columns: 1fr 1fr; } }
+</style>

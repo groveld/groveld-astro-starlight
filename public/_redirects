@@ -1,1 +1,3 @@
 /articles / 301
+/security.txt /.well-known/security.txt 301
+/sitemap.xml /sitemap-index.xml 301
