@@ -1,7 +1,7 @@
 ---
 import { laden, projecten } from "../laden";
 import { notitiesIn } from "../notities";
-import Notities from "./Notities.astro";
+import AlleNotities from "./AlleNotities.astro";
 import Tekening from "./Tekening.astro";
 
 const { data } = Astro.locals.starlightRoute.entry;
@@ -29,12 +29,5 @@ const vakken = [
       ))}
     </nav>
   </section>
-  <section class="inhoud">
-    {kast.map((lade) => (
-      <div class="groep">
-        <h2><a href={`/${lade.map}/`}>{lade.label}</a></h2>
-        <Notities map={lade.map} />
-      </div>
-    ))}
-  </section>
+  <AlleNotities />
 </div>

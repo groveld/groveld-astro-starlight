@@ -1,13 +1,18 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import sitemap from "@astrojs/sitemap";
 import starlightSidebarTopics from "starlight-sidebar-topics";
 import { laden } from "./src/laden.ts";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.groveld.com",
+  // TinaCMS zet een oude zod bovenin node_modules; bundelen zorgt dat de statuspagina's die van Astro krijgen.
+  vite: { environments: { prerender: { resolve: { noExternal: ["zod"] } } } },
   integrations: [
+    // Losse foutpagina's horen niet in zoekmachines; het overzicht op /status/ wel.
+    sitemap({ filter: (pagina) => !/\/status\/\d+\/$/.test(pagina) }),
     starlight({
       plugins: [
         // Elke lade is een map in src/content/docs met een eigen zijbalk.
@@ -37,7 +42,7 @@ export default defineConfig({
       ],
       components: {
         Header: "./src/components/Header.astro",
-        Hero: "./src/components/Voorpagina.astro",
+        Hero: "./src/components/Hero.astro",
         ThemeSelect: "./src/components/ThemeSelect.astro",
         PageTitle: "./src/components/PageTitle.astro",
         MarkdownContent: "./src/components/MarkdownContent.astro",
@@ -50,6 +55,8 @@ export default defineConfig({
         { icon: "github", label: "GitHub", href: "https://github.com/groveld" },
       ],
       pagination: false,
+      // De 404 staat in src/pages/404.astro.
+      disable404Route: true,
     }),
   ],
 });
