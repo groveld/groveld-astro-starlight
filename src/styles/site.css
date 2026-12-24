@@ -1,12 +1,38 @@
 :root {
   --sl-font: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
   --tape: "Share Tech Mono", ui-monospace, monospace;
-  /* Donkerblauw, donkerrood en wit */
-  --blauw: #10254f;
-  --blauw-diep: #091734;
-  --blauw-licht: #26457f;
-  --rood: #b01116;
-  --kast: var(--rood);
+  /* Kleuren: één blauwe en één rode reeks met steeds dezelfde tint, van donker (950) naar licht (50).
+     Rood 600 is het rood van het logo; rood 700 is de donkere variant voor links en knoppen. */
+  --blauw-950: #020f2e;
+  --blauw-925: #051638;
+  --blauw-900: #051b4a;
+  --blauw-875: #0a1d42;
+  --blauw-800: #122f67;
+  --blauw-750: #203c72;
+  --blauw-700: #234485;
+  --blauw-600: #29519f;
+  --blauw-500: #3d68bc;
+  --blauw-400: #6c94df;
+  --blauw-200: #c3d2ec;
+  --blauw-100: #dee7f5;
+  --blauw-75: #e9eff9;
+  --blauw-50: #f5f8fd;
+  --grijsblauw-600: #384d73;
+  --grijsblauw-500: #4a6391;
+  --grijsblauw-300: #8ba2cb;
+  --rood-900: #4c0706;
+  --rood-800: #810103;
+  --rood-700: #a30001;
+  --rood-600: #cc0000;
+  --rood-500: #ec3a32;
+  --rood-400: #f66d67;
+  --rood-300: #fda19c;
+  --rood-100: #fee4e3;
+  --blauw: var(--blauw-900);
+  --blauw-diep: var(--blauw-950);
+  --blauw-licht: var(--blauw-700);
+  --rood: var(--rood-600);
+  --kast: var(--rood-700);
   /* Pagina's vullen het scherm; pas op heel brede schermen komt er ruimte omheen. */
   --sl-content-width: 96rem;
   --tekst: 80rem;
@@ -20,19 +46,19 @@
 :root:not([data-has-sidebar]):not(:has(.voorpagina)) { --sl-content-width: 64rem; }
 /* Starlight-kleuren. In het lichte thema loopt "white" naar "black" van donker naar licht. */
 :root, :root[data-theme="dark"] {
-  --sl-color-white: #ffffff; --sl-color-gray-1: #e6ecf8; --sl-color-gray-2: #c2cee6; --sl-color-gray-3: #92a5ca;
-  --sl-color-gray-4: #4a6295; --sl-color-gray-5: #233b6e; --sl-color-gray-6: #12264f; --sl-color-black: #0b1a3a;
-  --sl-color-accent-low: #4a0a10; --sl-color-accent: #b01116; --sl-color-accent-high: #ffb3b3; --sl-color-text-accent: #ff9a9a;
-  --sl-color-text-invert: #0b1a3a; --sl-color-bg-nav: #091734; --sl-color-bg-sidebar: #091734;
+  --sl-color-white: #ffffff; --sl-color-gray-1: var(--blauw-75); --sl-color-gray-2: var(--blauw-200); --sl-color-gray-3: var(--grijsblauw-300);
+  --sl-color-gray-4: var(--grijsblauw-500); --sl-color-gray-5: var(--blauw-750); --sl-color-gray-6: var(--blauw-875); --sl-color-black: var(--blauw-925);
+  --sl-color-accent-low: var(--rood-900); --sl-color-accent: var(--rood-700); --sl-color-accent-high: var(--rood-300); --sl-color-text-accent: var(--rood-300);
+  --sl-color-text-invert: var(--blauw-925); --sl-color-bg-nav: var(--blauw-950); --sl-color-bg-sidebar: var(--blauw-950);
 }
 :root[data-theme="light"] {
-  --sl-color-white: #10254f; --sl-color-gray-1: #1c3363; --sl-color-gray-2: #33476f; --sl-color-gray-3: #566a92;
-  --sl-color-gray-4: #8b9bbb; --sl-color-gray-5: #c8d2e5; --sl-color-gray-6: #e9eef7; --sl-color-gray-7: #f4f6fb; --sl-color-black: #ffffff;
-  --sl-color-accent-low: #fbe0e0; --sl-color-accent: #b01116; --sl-color-accent-high: #7a0a0e; --sl-color-text-accent: #b01116;
-  --sl-color-text-invert: #ffffff; --sl-color-bg-nav: #ffffff; --sl-color-bg-sidebar: #f4f6fb;
+  --sl-color-white: var(--blauw-900); --sl-color-gray-1: var(--blauw-800); --sl-color-gray-2: var(--grijsblauw-600); --sl-color-gray-3: var(--grijsblauw-500);
+  --sl-color-gray-4: var(--grijsblauw-300); --sl-color-gray-5: var(--blauw-200); --sl-color-gray-6: var(--blauw-75); --sl-color-gray-7: var(--blauw-50); --sl-color-black: #ffffff;
+  --sl-color-accent-low: var(--rood-100); --sl-color-accent: var(--rood-700); --sl-color-accent-high: var(--rood-800); --sl-color-text-accent: var(--rood-700);
+  --sl-color-text-invert: #ffffff; --sl-color-bg-nav: #ffffff; --sl-color-bg-sidebar: var(--blauw-50);
 }
 /* Kop blijft in beide thema's donkerblauw met een rode rand */
-header.header { padding-block: 0; padding-inline-end: var(--sl-nav-pad-x) !important; background: #091734; border-bottom: 3px solid var(--rood); --sl-color-white: #fff; --sl-color-gray-1: #e6ecf8; --sl-color-gray-2: #c2cee6; --sl-color-gray-3: #92a5ca; --sl-color-gray-5: #4a6295; --sl-color-gray-6: #12264f; --sl-color-black: #0b1a3a; --sl-color-text-accent: #fff; }
+header.header { padding-block: 0; padding-inline-end: var(--sl-nav-pad-x) !important; background: var(--blauw-950); border-bottom: 3px solid var(--rood); --sl-color-white: #fff; --sl-color-gray-1: var(--blauw-75); --sl-color-gray-2: var(--blauw-200); --sl-color-gray-3: var(--grijsblauw-300); --sl-color-gray-5: var(--grijsblauw-500); --sl-color-gray-6: var(--blauw-875); --sl-color-black: var(--blauw-925); --sl-color-text-accent: #fff; }
 [aria-current="page"] { --sl-color-text-invert: #fff; }
 [aria-current="page"]:is(#starlight__sidebar a) { background: var(--rood); color: #fff; }
 
@@ -49,8 +75,8 @@ header.header { padding-block: 0; padding-inline-end: var(--sl-nav-pad-x) !impor
 .sl-markdown-content > :is(p, ul, ol, blockquote, .starlight-aside):not(.notities) { max-width: var(--tekst); }
 
 /* Tabellen: volle breedte, blauwe kop en om en om een lichte tint */
-.tabel { --lijn: #d5deee; --kop: #dde6f5; --tint: #f4f7fc; --aan: #e8eefa; overflow-x: auto; border: 1px solid var(--lijn); border-radius: 6px; }
-:root[data-theme="dark"] .tabel { --lijn: #233b6e; --kop: #1b3568; --tint: #10224a; --aan: #1a3060; }
+.tabel { --lijn: var(--blauw-100); --kop: var(--blauw-100); --tint: var(--blauw-50); --aan: var(--blauw-75); overflow-x: auto; border: 1px solid var(--lijn); border-radius: 6px; }
+:root[data-theme="dark"] .tabel { --lijn: var(--blauw-750); --kop: var(--blauw-800); --tint: var(--blauw-875); --aan: var(--blauw-800); }
 .tabel:focus-visible { outline: 3px solid var(--sl-color-text-accent); outline-offset: 2px; }
 .sl-markdown-content .tabel table { display: table; width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
 .sl-markdown-content .tabel :is(th, td) { padding: .55rem 1rem; border-bottom: 1px solid var(--lijn); }
@@ -70,13 +96,13 @@ header.header { padding-block: 0; padding-inline-end: var(--sl-nav-pad-x) !impor
 /* Statuslabels, als tape uit een lettertang */
 .tape {
   display: inline-block; padding: .16rem .6rem; font: 400 .9rem/1.3 var(--tape); letter-spacing: .06em;
-  color: #fff; background: #4c4f69; border-radius: 1px; text-shadow: 0 0 1px #fff;
+  color: #fff; background: var(--grijsblauw-600); border-radius: 1px; text-shadow: 0 0 1px #fff;
 }
-.tape.actueel { background: #1f4a96; }
-.tape.ruw { background: #5b6b8c; }
-.tape.nakijken { background: #fff; color: #10254f; text-shadow: none; box-shadow: inset 0 0 0 1.5px #26457f; }
+.tape.actueel { background: var(--blauw-600); }
+.tape.ruw { background: var(--grijsblauw-500); }
+.tape.nakijken { background: #fff; color: var(--blauw-900); text-shadow: none; box-shadow: inset 0 0 0 1.5px var(--blauw-700); }
 .tape.verouderd { background: var(--rood); }
-.tape.herinnering { background: #091734; box-shadow: inset 0 0 0 1px #4a6295; }
+.tape.herinnering { background: var(--blauw-950); box-shadow: inset 0 0 0 1px var(--grijsblauw-500); }
 
 /* Voorpagina over de volle breedte */
 .content-panel:has(.voorpagina) { padding: 0; }
@@ -96,9 +122,9 @@ main:has(.voorpagina) { padding: 0; }
 .lade:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .bak { display: block; margin: clamp(5px, .8vw, 10px) clamp(5px, .8vw, 10px) 0; padding: .6rem .5rem 0; background: var(--blauw-diep); border-radius: 3px 3px 0 0; box-shadow: inset 0 8px 10px #0005; }
 .bak svg { display: block; width: 100%; height: clamp(4rem, 9vw, 9rem); overflow: hidden; }
-.etiket { flex: 1; margin: 0 clamp(5px, .8vw, 10px) clamp(5px, .8vw, 10px); padding: .5rem .7rem .55rem; background: #fff; color: #10254f; border-top: 4px solid var(--rood); border-radius: 0 0 3px 3px; line-height: 1.2; }
+.etiket { flex: 1; margin: 0 clamp(5px, .8vw, 10px) clamp(5px, .8vw, 10px); padding: .5rem .7rem .55rem; background: #fff; color: var(--blauw-900); border-top: 4px solid var(--rood); border-radius: 0 0 3px 3px; line-height: 1.2; }
 .etiket b { display: block; font-size: 1.05rem; }
-.etiket small { font-size: .9rem; color: #33476f; }
+.etiket small { font-size: .9rem; color: var(--grijsblauw-600); }
 @media (max-width: 34rem) {
   .kast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lade:last-child { grid-column: 1 / -1; }
