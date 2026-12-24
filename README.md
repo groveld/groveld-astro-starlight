@@ -24,6 +24,10 @@ De notitie komt vanzelf op de voorpagina en in de zijbalk van die lade.
 
 Maak een map met een `index.mdx` (kopieer die van een andere lade) en voeg een regel toe aan `src/laden.ts`. De tekeningen staan in `src/components/Tekening.astro`.
 
+## Feeds
+
+`/feed.xml` bevat alle notities en `/<lade>/feed.xml` die van één lade; nieuwe notities en laden komen er vanzelf in. De inhoud staat in `src/feed.ts`, het uiterlijk in de browser in `src/styles/feed.css`.
+
 ## Contactformulier
 
 `functions/contact.js` is een Cloudflare Pages Function. Zet in het Pages-project: `TURNSTILE_SECRET_KEY`, `MAILGUN_API_KEY`, `MAILGUN_API_URI`, `MAILGUN_FROM_NAME`, `MAILGUN_FROM_EMAIL`, `MAILGUN_TO_NAME` en `MAILGUN_TO_EMAIL`.

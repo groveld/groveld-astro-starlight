@@ -29,6 +29,7 @@ export default defineConfig({
       head: [
         { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" } },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
+        { tag: "link", attrs: { rel: "alternate", type: "application/atom+xml", title: "Groveld", href: "/feed.xml" } },
       ],
       customCss: [
         "@fontsource-variable/atkinson-hyperlegible-next",
