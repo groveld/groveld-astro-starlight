@@ -32,6 +32,12 @@ export default defineConfig({
       logo: { src: "./src/assets/logo-red.svg", alt: "" },
       favicon: "/favicon.svg",
       head: [
+        { tag: "link", attrs: { rel: "manifest", href: "/site.webmanifest" } },
+        { tag: "meta", attrs: { name: "theme-color", content: "#051b4a" } },
+        { tag: "meta", attrs: { property: "og:image", content: "https://www.groveld.com/deelafbeelding.png" } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: "Groveld: uitgezocht en opgeborgen" } },
         { tag: "link", attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" } },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
       ],
