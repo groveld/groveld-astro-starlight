@@ -28,6 +28,10 @@ Maak een map met een `index.mdx` (kopieer die van een andere lade) en voeg een r
 
 `functions/contact.js` is een Cloudflare Pages Function. Zet in het Pages-project: `TURNSTILE_SECRET_KEY`, `MAILGUN_API_KEY`, `MAILGUN_API_URI`, `MAILGUN_FROM_NAME`, `MAILGUN_FROM_EMAIL`, `MAILGUN_TO_NAME` en `MAILGUN_TO_EMAIL`.
 
+## Standaardbestanden
+
+`robots.txt`, `humans.txt`, `llms.txt` en `/.well-known/security.txt` worden bij het bouwen gemaakt uit `src/pages/`; de sitemap komt van Starlight. `security.txt` is een jaar geldig vanaf de laatste deploy. De beveiligingsheaders staan in `public/_headers`.
+
 ## Opdrachten
 
 `npm run dev` start de site lokaal, `npm run build` bouwt naar `dist/`.
