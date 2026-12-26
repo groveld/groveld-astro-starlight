@@ -29,6 +29,9 @@ const sanitizeInput = (input) => {
 	return String(input).replace(/[&<>"'\n]/g, (m) => map[m]);
 };
 
+// Mailheaders zijn platte tekst: geen HTML-codes, en geen tekens die een header kunnen openbreken.
+const headerText = (input) => String(input).replace(/[\r\n"\\<>]+/g, " ").trim();
+
 const jsonResponse = (message, status = 200) => {
 	const success = status >= 200 && status < 300;
 	return new Response(JSON.stringify({ success, message }), {
@@ -75,6 +78,8 @@ const handleRequest = async ({ request, env }) => {
 		subject,
 		message,
 		domain,
+		headerText(formData.get("name")),
+		headerText(formData.get("subject")),
 	);
 	if (!emailResponse.success) {
 		return jsonResponse("Fout bij verzenden", 500);
@@ -113,6 +118,8 @@ const sendEmailWithMailgun = async (
 	subject,
 	message,
 	domain,
+	headerName,
+	headerSubject,
 ) => {
 	const formData = new FormData();
 	formData.append(
@@ -124,8 +131,8 @@ const sendEmailWithMailgun = async (
 		`${env.MAILGUN_FROM_NAME} <${env.MAILGUN_FROM_EMAIL}>`,
 	);
 	formData.append("to", `${env.MAILGUN_TO_NAME} <${env.MAILGUN_TO_EMAIL}>`);
-	formData.append("h:Reply-To", `${name} <${email}>`);
-	formData.append("subject", `${name} - ${subject}`);
+	formData.append("h:Reply-To", `"${headerName}" <${email}>`);
+	formData.append("subject", `${headerName} - ${headerSubject}`);
 	formData.append(
 		"html",
 		formatEmailBody(name, email, subject, message, domain),
