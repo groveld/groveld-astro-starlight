@@ -26,7 +26,7 @@ Maak een map met een `index.mdx` (kopieer die van een andere lade) en voeg een r
 
 ## Feeds
 
-`/feed.xml` bevat alle notities en `/<lade>/feed.xml` die van één lade; nieuwe notities en laden komen er vanzelf in. De inhoud staat in `src/feed.ts`, het uiterlijk in de browser in `src/styles/feed.css`.
+`/feed.xml` bevat alle notities en `/<lade>/feed.xml` die van één lade; nieuwe notities en laden komen er vanzelf in. De inhoud staat in `src/feed.ts`, het uiterlijk in de browser in `src/styles/xml.css`.
 
 ## Statuspagina's
 
@@ -38,7 +38,7 @@ Maak een map met een `index.mdx` (kopieer die van een andere lade) en voeg een r
 
 ## Standaardbestanden
 
-`robots.txt`, `humans.txt`, `llms.txt` en `/.well-known/security.txt` worden bij het bouwen gemaakt uit `src/pages/`; de sitemap komt van Starlight. `security.txt` is een jaar geldig vanaf de laatste deploy. De beveiligingsheaders staan in `public/_headers`.
+`robots.txt`, `humans.txt`, `llms.txt` en `/.well-known/security.txt` worden bij het bouwen gemaakt uit `src/pages/`; de sitemap ook, met dezelfde opmaak in de browser als de feeds. Een nieuwe pagina buiten `src/content/docs/` zet je zelf in `src/pages/sitemap.xml.ts`; de build waarschuwt als je er een vergeet. `security.txt` is een jaar geldig vanaf de laatste deploy. De beveiligingsheaders staan in `public/_headers`.
 
 ## Opdrachten
 
