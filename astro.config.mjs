@@ -1,9 +1,29 @@
 // @ts-check
+import { readFile } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import sitemap from "@astrojs/sitemap";
 import starlightSidebarTopics from "starlight-sidebar-topics";
 import { laden } from "./src/laden.ts";
+
+/**
+ * De sitemap komt uit src/pages/sitemap.xml.ts. Starlight voegt zijn eigen sitemap toe,
+ * behalve als er al een integratie met deze naam is. Deze controleert alleen of er niets ontbreekt.
+ * @type {import("astro").AstroIntegration}
+ */
+const eigenSitemap = {
+  name: "@astrojs/sitemap",
+  hooks: {
+    "astro:build:done": async ({ dir, pages, logger }) => {
+      const sitemap = await readFile(new URL("sitemap.xml", dir), "utf8");
+      for (const { pathname } of pages) {
+        if (/^(404|status\/\d+)\/?$/.test(pathname)) continue;
+        if (!sitemap.includes(`<loc>https://www.groveld.com/${pathname}</loc>`)) {
+          logger.warn(`/${pathname} ontbreekt in de sitemap`);
+        }
+      }
+    },
+  },
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,8 +31,7 @@ export default defineConfig({
   // TinaCMS zet een oude zod bovenin node_modules; bundelen zorgt dat de statuspagina's die van Astro krijgen.
   vite: { environments: { prerender: { resolve: { noExternal: ["zod"] } } } },
   integrations: [
-    // Losse foutpagina's horen niet in zoekmachines; het overzicht op /status/ wel.
-    sitemap({ filter: (pagina) => !/\/status\/\d+\/$/.test(pagina) }),
+    eigenSitemap,
     starlight({
       plugins: [
         // Elke lade is een map in src/content/docs met een eigen zijbalk.
@@ -32,6 +51,7 @@ export default defineConfig({
       logo: { src: "./src/assets/logo-red.svg", alt: "" },
       favicon: "/favicon.svg",
       head: [
+        { tag: "link", attrs: { rel: "sitemap", href: "/sitemap.xml" } },
         { tag: "link", attrs: { rel: "manifest", href: "/site.webmanifest" } },
         { tag: "meta", attrs: { name: "theme-color", content: "#051b4a" } },
         { tag: "meta", attrs: { property: "og:image", content: "https://www.groveld.com/deelafbeelding.png" } },

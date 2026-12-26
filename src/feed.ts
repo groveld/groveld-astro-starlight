@@ -1,17 +1,13 @@
 import type { APIContext } from "astro";
 import { laden, statussen } from "./laden";
 import { notitiesIn } from "./notities";
-import stijl from "./styles/feed.css?url";
+import { pagina, stijlblad, x } from "./xmlpagina";
 
 type Lade = (typeof laden)[number];
 
-const x = (tekst: string) =>
-  tekst.replace(/[&<>"]/g, (t) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[t]!);
-
 /**
  * Een Atom-feed van één lade, of van de hele kast. Feedlezers gebruiken de gewone Atom-elementen.
- * Een browser toont alleen het XHTML-blok (`h:`) bovenin, met de stijl uit feed.css.
- * Bewust zonder XSLT: browsers stoppen daarmee.
+ * Een browser toont alleen het XHTML-blok (`h:`) bovenin, zie xmlpagina.ts.
  */
 export async function feed({ site }: APIContext, lade?: Lade) {
   const url = (pad: string) => new URL(pad, site).href;
@@ -32,7 +28,7 @@ export async function feed({ site }: APIContext, lade?: Lade) {
   ];
 
   const xml = `<?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet href="${x(stijl)}" type="text/css"?>
+${stijlblad}
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:h="http://www.w3.org/1999/xhtml" xml:lang="nl">
   <title>${x(titel)}</title>
   <subtitle>Dingen die Martin Groeneveld heeft uitgezocht.</subtitle>
@@ -41,17 +37,7 @@ export async function feed({ site }: APIContext, lade?: Lade) {
   <link rel="alternate" type="text/html" href="${url(lade ? `/${lade.map}/` : "/")}"/>
   <updated>${nieuwste.toISOString()}</updated>
   <author><name>Martin Groeneveld</name></author>
-  <h:div class="pagina" lang="nl">
-    <h:title>${x(titel)} | feed</h:title>
-    <h:meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <h:header>
-      <h:a class="merk" href="/"><h:img src="/favicon.svg" alt="" width="36" height="36"/>Groveld</h:a>
-      <h:nav aria-label="Onderwerpen">
-        ${laden.map((l) => `<h:a href="/${l.map}/">${x(l.label)}</h:a>`).join("\n        ")}
-        <h:a href="/contact/">Contact</h:a>
-      </h:nav>
-    </h:header>
-    <h:main>
+${pagina(`${titel} | feed`, `    <h:main>
       <h:h1>${x(kop)}</h:h1>
       <h:p class="uitleg">Dit is een feed. Zet het adres in een feedlezer, dan zie je daar vanzelf als er een nieuwe notitie bij komt.</h:p>
       <h:p class="adres">${adres}</h:p>
@@ -71,14 +57,7 @@ export async function feed({ site }: APIContext, lade?: Lade) {
           })
           .join("\n        ")}
       </h:ul>
-    </h:main>
-    <h:footer>
-      <h:span>Martin Groeneveld</h:span>
-      <h:a href="/contact/">Contact</h:a>
-      <h:a href="/privacy/">Privacy</h:a>
-      <h:a href="/terms/">Voorwaarden</h:a>
-    </h:footer>
-  </h:div>
+    </h:main>`)}
 ${notities
   .map(
     ({ id, data }) => `  <entry xml:lang="${data.taal}">

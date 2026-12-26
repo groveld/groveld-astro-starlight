@@ -4,5 +4,5 @@ export const GET: APIRoute = ({ site }) =>
   new Response(`User-agent: *
 Allow: /
 
-Sitemap: ${new URL("/sitemap-index.xml", site)}
+Sitemap: ${new URL("/sitemap.xml", site)}
 `);
