@@ -72,4 +72,4 @@ footer a.merk { display: flex; align-items: center; gap: .7rem; font-size: 1.25r
 footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 footer nav a { padding-block: .25rem; }
 footer span { margin-inline-start: auto; }
-@media (max-width: 64rem) { footer span { flex-basis: 100%; margin: 0; } }
+@media (max-width: 50rem) { footer span { flex-basis: 100%; margin: 0; } }

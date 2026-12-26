@@ -7,4 +7,5 @@ export const voetlinks = [
   { href: "https://github.com/groveld", label: "GitHub" },
 ] as const;
 
-export const voettekst = "Uitgezocht en opgeborgen door Martin Groeneveld";
+/** Het jaar is dat van de laatste deploy. */
+export const voettekst = `© ${new Date().getFullYear()} Martin Groeneveld`;

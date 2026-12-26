@@ -71,9 +71,22 @@ header.header { padding-block: 0; padding-inline-end: var(--sl-nav-pad-x) !impor
 /* De themaknop staat al in de bovenbalk. */
 .sidebar-pane .themaknop { display: none; }
 
-/* De voet staat ook op korte pagina's onderaan het scherm. */
-.main-pane { display: flex; flex-direction: column; min-height: calc(100vh - var(--sl-nav-height) - var(--sl-mobile-toc-height)); }
-.main-pane > main { flex: 1; }
+/* De voet loopt over de volle breedte en staat ook op korte pagina's onderaan het scherm.
+   Daarom schuiven de zijbalken mee tot aan de voet, in plaats van vast te staan op het scherm. */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+.page { flex: 1; min-height: 0; }
+body:has(#starlight__sidebar:popover-open) .voet { visibility: hidden; }
+@media (min-width: 50rem) {
+  [data-has-sidebar] .page { display: grid; grid-template-columns: var(--sl-sidebar-width) minmax(0, 1fr); }
+  [data-has-sidebar] .main-frame { padding-inline-start: 0; }
+  nav.sidebar { padding-top: var(--sl-nav-height); background: var(--sl-color-bg-sidebar); border-inline-end: 1px solid var(--sl-color-hairline-shade); }
+  nav.sidebar .sidebar-pane { position: sticky; inset: var(--sl-nav-height) auto auto; width: 100%; max-height: calc(100vh - var(--sl-nav-height)); border: 0; }
+}
+@media (min-width: 72rem) {
+  .main-frame > div { min-height: 100%; }
+  .right-sidebar-container { border-inline-start: 1px solid var(--sl-color-hairline); }
+  .right-sidebar-container .right-sidebar { position: sticky; top: var(--sl-nav-height); height: auto; max-height: calc(100vh - var(--sl-nav-height)); padding-top: 0; border: 0; }
+}
 
 /* Lopende tekst blijft leesbaar; code gebruikt de volle breedte. */
 .sl-markdown-content > :is(p, ul, ol, blockquote, .starlight-aside):not(.notities) { max-width: var(--tekst); }

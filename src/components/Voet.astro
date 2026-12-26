@@ -14,7 +14,6 @@ import { voetlinks, voettekst } from "../voet";
   /* Spiegelbeeld van de bovenbalk, in beide thema's donkerblauw */
   .voet { container-type: inline-size; background: var(--blauw-950); border-top: 3px solid var(--rood); line-height: 1.5; color: var(--blauw-200); }
   .plint { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.5rem; padding: 1.5rem max(clamp(1rem, 3vw, 3rem), calc((100% - 110rem) / 2)); }
-  :global([data-has-sidebar]) .plint { padding-inline: var(--sl-content-pad-x); }
   a { color: #fff; text-underline-offset: .2em; }
   a:hover { text-decoration-thickness: 2px; }
   a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
@@ -23,5 +22,5 @@ import { voetlinks, voettekst } from "../voet";
   nav a { padding-block: .25rem; }
   span { margin-inline-start: auto; }
   /* Past niet alles naast elkaar, dan komt de tekst links op een eigen regel. */
-  @container (max-width: 64rem) { span { flex-basis: 100%; margin: 0; } }
+  @container (max-width: 50rem) { span { flex-basis: 100%; margin: 0; } }
 </style>
