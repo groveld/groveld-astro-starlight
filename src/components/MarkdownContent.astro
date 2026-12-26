@@ -4,6 +4,21 @@ const { taal } = Astro.locals.starlightRoute.entry.data;
 // Een kader om elke tabel: de tabel vult de breedte en schuift alleen als hij echt niet past.
 const inhoud = (await Astro.slots.render("default"))
   .replace(/<table(?=[\s>])/g, '<div class="tabel" tabindex="0"><table')
-  .replaceAll("</table>", "</table></div>");
+  .replaceAll("</table>", "</table></div>")
+  // Korte cellen, zoals een kanaal of frequentie, breken niet af.
+  .replace(/<td(?=[^>]*>[^<]{1,16}<\/td>)/g, '<td class="kort"');
 ---
 <div lang={taal}><Default><Fragment set:html={inhoud} /></Default></div>
+
+<script>
+  // Een tabel die past hoeft niet te schuiven; dan kan de kop meelopen met de pagina.
+  const meter = new ResizeObserver((items) => {
+    for (const { target } of items) {
+      const kader = target as HTMLElement;
+      const past = kader.firstElementChild!.scrollWidth <= kader.clientWidth;
+      kader.classList.toggle("past", past);
+      kader.tabIndex = past ? -1 : 0;
+    }
+  });
+  document.querySelectorAll(".tabel").forEach((kader) => meter.observe(kader));
+</script>

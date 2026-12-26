@@ -40,6 +40,10 @@ Maak een map met een `index.mdx` (kopieer die van een andere lade) en voeg een r
 
 `robots.txt`, `humans.txt`, `llms.txt` en `/.well-known/security.txt` worden bij het bouwen gemaakt uit `src/pages/`; de sitemap ook, met dezelfde opmaak in de browser als de feeds. Een nieuwe pagina buiten `src/content/docs/` zet je zelf in `src/pages/sitemap.xml.ts`; de build waarschuwt als je er een vergeet. `security.txt` is een jaar geldig vanaf de laatste deploy. De beveiligingsheaders staan in `public/_headers`.
 
+## Tabellen en codeblokken
+
+De tabelstijl staat in `src/styles/site.css`, de kleuren van codeblokken in `ec.config.mjs`. Zet `title="/etc/postfix/main.cf"` achter de taal van een codeblok om er een bestandsnaam boven te zetten.
+
 ## Opdrachten
 
-`npm run dev` start de site lokaal, `npm run build` bouwt naar `dist/`.
+`npm run dev` start de site lokaal, `npm run build` bouwt naar `dist/`. De build begint met `--force`, omdat Astro anders oude codeblokken uit zijn cache haalt als `ec.config.mjs` verandert.
