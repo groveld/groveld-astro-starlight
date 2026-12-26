@@ -1,0 +1,149 @@
+---
+import logo from "../assets/logo-red.svg";
+const sitekey = "0x4AAAAAAAYrFCIgVRhtP95q";
+/** Elke reden maakt de zin "Ik schrijf je omdat … in/over …" af en bepaalt het onderwerp van de mail. */
+const redenen = [
+  { zin: "er iets niet klopt", voorzetsel: "in", onderwerp: "Er klopt iets niet in" },
+  { zin: "ik een vraag heb", voorzetsel: "over", onderwerp: "Vraag over" },
+  { zin: "ik een idee heb", voorzetsel: "over", onderwerp: "Idee over" },
+  { zin: "ik iets wil vertellen", voorzetsel: "over", onderwerp: "Bericht over" },
+];
+---
+{/* De klasse voorpagina laat de pagina over de volle breedte lopen. */}
+<div class="voorpagina not-content">
+  <section class="bureau">
+    <div class="uitleg">
+      <h1 id="_top" data-page-title>Schrijf me een briefje</h1>
+      <slot />
+    </div>
+    <div class="brief">
+      <svg class="stempel" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="45" cy="45" r="38" /><circle cx="45" cy="45" r="27" /><path d="M86 26q10-8 20 0t20 0 20 0M86 42q10-8 20 0t20 0 20 0M86 58q10-8 20 0t20 0 20 0" /></svg>
+      <div class="zegel"><img src={logo.src} alt="" width="120" height="120" /></div>
+      <form id="contact-form">
+        <p class="aanhef">Hoi Martin,</p>
+        <p class="zin">
+          Ik schrijf je omdat{" "}
+          <select name="reden" aria-label="Reden van je brief">
+            {redenen.map((r) => <option data-voorzetsel={r.voorzetsel} data-onderwerp={r.onderwerp}>{r.zin}</option>)}
+          </select>{" "}
+          <span class="samen"><span id="voorzetsel">{redenen[0].voorzetsel}</span> <input name="waarover" type="text" placeholder="welke notitie?" aria-label="Notitie of onderwerp" maxlength="120" required />.</span>
+        </p>
+        <textarea name="message" rows="5" minlength="20" placeholder="Schrijf hier je bericht" aria-label="Bericht" required></textarea>
+        <p class="zin">
+          Je kunt me antwoorden op{" "}
+          <span class="samen"><input name="email" type="email" autocomplete="email" placeholder="je e-mailadres" aria-label="Je e-mailadres" required />.</span>
+        </p>
+        <p class="zin">Groet,{" "}<input name="name" type="text" autocomplete="name" placeholder="je naam" aria-label="Je naam" required /></p>
+        <label class="honing" aria-hidden="true">Telefoon <input name="phone" type="text" tabindex="-1" autocomplete="off" /></label>
+        <div class="onder">
+          <div class="cf-turnstile" data-sitekey={sitekey} data-theme="light" data-language="nl"></div>
+          <button type="submit">Doe op de post</button>
+        </div>
+        <p class="melding" role="status"></p>
+      </form>
+      <div class="gepost" tabindex="-1" hidden>
+        <p class="aanhef">Je brief is gepost</p>
+        <p>Bedankt voor je bericht. Ik antwoord op <strong></strong>.</p>
+        <button type="button">Schrijf nog een brief</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form")!;
+  const gepost = document.querySelector<HTMLElement>(".gepost")!;
+  const reden = form.querySelector("select")!;
+  const knop = form.querySelector("button")!;
+  const melding = form.querySelector<HTMLElement>("[role=status]")!;
+
+  const kiesVoorzetsel = () => {
+    form.querySelector("#voorzetsel")!.textContent = reden.selectedOptions[0].dataset.voorzetsel!;
+  };
+  reden.addEventListener("change", kiesVoorzetsel);
+  kiesVoorzetsel(); // De browser kan na herladen een eerdere keuze terugzetten.
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    data.set("subject", `${reden.selectedOptions[0].dataset.onderwerp} ${data.get("waarover")}`);
+    knop.disabled = true;
+    melding.textContent = "Je brief wordt gepost…";
+    try {
+      const response = await fetch("/contact", { method: "POST", body: data });
+      const { success } = await response.json();
+      if (success) {
+        melding.textContent = "";
+        gepost.querySelector("strong")!.textContent = String(data.get("email"));
+        form.reset();
+        kiesVoorzetsel();
+        form.hidden = true;
+        gepost.hidden = false;
+        gepost.focus();
+      } else {
+        melding.textContent = response.status === 403
+          ? "De spamcontrole is niet gelukt. Wacht even en probeer het nog eens."
+          : "Versturen is niet gelukt. Je brief staat er nog, probeer het later nog eens.";
+      }
+    } catch {
+      melding.textContent = "Versturen is niet gelukt. Je brief staat er nog, probeer het later nog eens.";
+    }
+    // Een Turnstile-token is eenmalig, dus vraag een nieuw aan voor een volgende poging.
+    (window as any).turnstile?.reset();
+    knop.disabled = false;
+  });
+
+  gepost.querySelector("button")!.addEventListener("click", () => {
+    gepost.hidden = true;
+    form.hidden = false;
+    reden.focus();
+  });
+</script>
+<style>
+  .bureau { display: grid; gap: 2.5rem clamp(2rem, 4.5vw, 5rem); align-items: center; padding: clamp(1.25rem, 3.4vw, 3.5rem) max(clamp(1rem, 3vw, 3rem), calc((100% - 110rem) / 2)) clamp(2rem, 4vw, 4rem); background: var(--blauw-100); }
+  :global([data-theme="dark"]) .bureau { background: var(--blauw-900); }
+  p, h1 { margin: 0; }
+
+  .uitleg { max-width: 38rem; color: var(--sl-color-gray-2); line-height: 1.55; }
+  h1 { font-size: clamp(2rem, 3.7vw, 3.3rem); line-height: 1.08; font-weight: 750; color: var(--sl-color-white); text-wrap: balance; }
+  .uitleg :global(p) { margin: 1rem 0 0; font-size: 1.2rem; color: var(--sl-color-white); }
+  .uitleg :global(dl) { display: grid; gap: 1.25rem; margin: 1.8rem 0 0; }
+  .uitleg :global(dt) { font-size: 1.12rem; font-weight: 700; color: var(--sl-color-white); }
+  .uitleg :global(dd) { margin: .2rem 0 0; }
+  .uitleg :global(a) { color: var(--sl-color-text-accent); }
+
+  /* De brief blijft papier, ook in het donkere thema. */
+  .brief { position: relative; order: -1; min-width: 0; padding: clamp(1.4rem, 3vw, 3.2rem); color: var(--blauw-900); background: #fff; border-top: 14px solid; border-image: repeating-linear-gradient(115deg, var(--rood-700) 0 34px, #fff 34px 56px, var(--blauw-900) 56px 90px, #fff 90px 112px) 14; box-shadow: 0 24px 50px #051b4a33; }
+  .zegel { position: absolute; top: clamp(1.1rem, 2.2vw, 2.3rem); right: clamp(1.2rem, 2.6vw, 2.8rem); width: clamp(4.4rem, 8vw, 7.4rem); padding: 9px; background: var(--blauw-900); outline: 6px dotted #fff; outline-offset: -4px; transform: rotate(4deg); }
+  .zegel img { display: block; width: 100%; height: auto; padding: 6%; background: #fff; }
+  .stempel { display: none; position: absolute; top: clamp(2rem, 3.4vw, 3.6rem); right: clamp(6rem, 9.6vw, 9.4rem); width: 8rem; opacity: .65; }
+  .aanhef { min-height: clamp(5rem, 8.5vw, 8rem); padding-right: 6rem; font-size: clamp(2rem, 3.2vw, 2.9rem); font-weight: 750; line-height: 1.1; }
+
+  .zin { font-size: clamp(1.2rem, 1.65vw, 1.5rem); line-height: 2.05; }
+  .samen { white-space: nowrap; }
+  input, select, textarea { font: inherit; color: inherit; border: 0; border-radius: 0; }
+  input, select { height: 1.75em; padding: 0 .35em; font-weight: 600; line-height: 1.5; background-color: var(--blauw-50); border-bottom: 3px solid var(--blauw-700); max-width: 100%; }
+  input { width: 13em; min-width: 7.5em; max-width: min(100%, 20em); }
+  /* Het invulveld groeit mee met de tekst, zodat de zin blijft doorlopen. */
+  @supports (field-sizing: content) { input { width: auto; field-sizing: content; } }
+  .samen input { max-width: min(calc(100% - 2em), 20em); }
+  select { appearance: none; padding-right: 1.4em; cursor: pointer; border-color: var(--rood-600); background-image: linear-gradient(to top right, #0000 50%, var(--rood-700) 50%), linear-gradient(to top left, #0000 50%, var(--rood-700) 50%); background-repeat: no-repeat; background-size: .35em .5em; background-position: right .7em center, right .35em center; }
+  select option { font-weight: 400; background: #fff; }
+  ::placeholder { font-weight: 400; color: var(--grijsblauw-500); opacity: 1; }
+  textarea { --regel: 2.6rem; display: block; width: 100%; min-height: calc(5 * var(--regel)); margin: 1.2rem 0 1.4rem; padding: 0; resize: vertical; font-size: clamp(1.12rem, 1.45vw, 1.3rem); line-height: var(--regel); field-sizing: content; background: repeating-linear-gradient(#0000 0 calc(var(--regel) - 2px), var(--blauw-200) calc(var(--regel) - 2px) var(--regel)) local; }
+  :is(input, select, textarea, button, .gepost):focus-visible { outline: 3px solid var(--blauw-500); outline-offset: 2px; }
+  .honing { display: none; }
+
+  .onder { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: 2rem; }
+  button { min-height: 44px; margin-left: auto; padding: .85rem 1.8rem; font: inherit; font-size: 1.1rem; font-weight: 700; color: #fff; background: var(--rood-700); border: 0; border-radius: 5px; cursor: pointer; }
+  button:hover { background: var(--rood-800); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .melding:not(:empty) { margin-top: 1.2rem; font-weight: 600; }
+  .gepost { outline-offset: 1rem; }
+  .gepost p:not(.aanhef) { font-size: 1.2rem; line-height: 1.55; overflow-wrap: anywhere; }
+  .gepost button { margin: 1.8rem 0 0; }
+
+  @media (max-width: 61.99rem) { button { width: 100%; } }
+  @media (min-width: 34rem) { .stempel { display: block; } .aanhef { padding-right: 15rem; } }
+  @media (min-width: 62rem) { .bureau { grid-template-columns: minmax(0, 10fr) minmax(0, 17fr); } .brief { order: 0; } }
+</style>

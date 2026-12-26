@@ -4,11 +4,21 @@ description: Stuur Martin een bericht.
 slug: contact
 tableOfContents: false
 template: splash
+hero: {}
 editUrl: false
 ---
 
-import ContactForm from "../../components/ContactForm.astro";
+import Contactbrief from "../../components/Contactbrief.astro";
 
-Klopt er iets niet, of heb je een vraag over een notitie? Laat het me weten.
+<Contactbrief>
 
-<ContactForm />
+Vul de brief in en doe hem op de post. Ik antwoord per e-mail.
+
+<dl>
+  <div><dt>Klopt er iets niet?</dt><dd>Schrijf erbij wat er volgens jou moet staan. Dan kan ik het gericht nakijken.</dd></div>
+  <div><dt>Heb je een vraag?</dt><dd>Vertel wat je al hebt geprobeerd, dan begin ik niet bij het begin.</dd></div>
+  <div><dt>Waar komt je brief terecht?</dt><dd>In mijn mailbox. De website zelf bewaart hem niet.</dd></div>
+  <div><dt>Gaat het over code?</dt><dd>Dan is <a href="https://github.com/groveld">GitHub</a> vaak handiger.</dd></div>
+</dl>
+
+</Contactbrief>
