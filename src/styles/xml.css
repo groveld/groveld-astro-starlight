@@ -63,6 +63,13 @@ span.nakijken { background: #fff; color: #051b4a; box-shadow: inset 0 0 0 1.5px 
 span.verouderd { background: #c00; }
 span.herinnering { background: #020f2e; box-shadow: inset 0 0 0 1px #4a6391; }
 
-footer { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-inline: var(--marge); padding-block: 1.25rem; font-size: .95rem; color: var(--zacht); }
-footer a { color: inherit; }
-footer a:hover { color: var(--link); }
+/* Voet, gelijk aan Voet.astro */
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2.5rem; padding: 1.5rem var(--marge); line-height: 1.5; color: #c3d2ec; background: #020f2e; border-top: 3px solid #c00; }
+footer a { color: #fff; text-underline-offset: .2em; }
+footer a:hover { text-decoration-thickness: 2px; }
+footer a:focus-visible { outline-color: #fff; }
+footer a.merk { display: flex; align-items: center; gap: .7rem; font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+footer nav a { padding-block: .25rem; }
+footer span { margin-inline-start: auto; }
+@media (max-width: 64rem) { footer span { flex-basis: 100%; margin: 0; } }

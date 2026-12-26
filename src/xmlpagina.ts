@@ -1,5 +1,6 @@
 import { laden } from "./laden";
 import stijl from "./styles/xml.css?url";
+import { voetlinks, voettekst } from "./voet";
 
 export const x = (tekst: string) =>
   tekst.replace(/[&<>"]/g, (t) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[t]!);
@@ -23,9 +24,10 @@ export const pagina = (titel: string, main: string) => `  <h:div class="pagina" 
     </h:header>
 ${main}
     <h:footer>
-      <h:span>Martin Groeneveld</h:span>
-      <h:a href="/contact/">Contact</h:a>
-      <h:a href="/privacy/">Privacy</h:a>
-      <h:a href="/terms/">Voorwaarden</h:a>
+      <h:a class="merk" href="/"><h:img src="/favicon.svg" alt="" width="36" height="36"/>Groveld</h:a>
+      <h:nav aria-label="Over deze site">
+        ${voetlinks.map((l) => `<h:a href="${l.href}">${x(l.label)}</h:a>`).join("\n        ")}
+      </h:nav>
+      <h:span>${x(voettekst)}</h:span>
     </h:footer>
   </h:div>`;
