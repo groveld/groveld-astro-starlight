@@ -1,0 +1,11 @@
+---
+import Default from "@astrojs/starlight/components/PageFrame.astro";
+import Voet from "./Voet.astro";
+---
+{/* De voet staat na het hele frame, zodat hij ook onder de zijbalken doorloopt. */}
+<Default>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot />
+</Default>
+<Voet />

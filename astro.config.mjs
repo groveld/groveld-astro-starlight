@@ -73,7 +73,7 @@ export default defineConfig({
         ThemeSelect: "./src/components/ThemeSelect.astro",
         PageTitle: "./src/components/PageTitle.astro",
         MarkdownContent: "./src/components/MarkdownContent.astro",
-        TwoColumnContent: "./src/components/TwoColumnContent.astro",
+        PageFrame: "./src/components/PageFrame.astro",
       },
       editLink: {
         baseUrl: "https://github.com/groveld/groveld-astro-starlight/edit/main",
