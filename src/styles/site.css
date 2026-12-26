@@ -139,6 +139,11 @@ body:has(#starlight__sidebar:popover-open) .voet { visibility: hidden; }
 .content-panel:has(.voorpagina) { padding: 0; }
 .content-panel:has(.voorpagina) > .sl-container { max-width: none; }
 main:has(.voorpagina) { padding: 0; }
+/* Eindigt de pagina met een gekleurd vlak, dan loopt die kleur door tot aan de voet, zonder lege strook. */
+.page:has(.voorpagina > .opening:last-child) { background: var(--blauw); }
+.page:has(.bureau) { background: var(--blauw-100); }
+:root[data-theme="dark"] .page:has(.bureau) { background: var(--blauw-900); }
+main:has(.voorpagina > :is(.opening, .bureau):last-child) footer { display: none; }
 .content-panel:has(.voorpagina) footer { margin-inline: max(clamp(1rem, 3vw, 3rem), calc((100% - 110rem) / 2)); }
 
 .opening { background: var(--blauw); color: #fff; padding: clamp(1.5rem, 4vw, 3.5rem) max(clamp(1rem, 3vw, 3rem), calc((100% - 110rem) / 2)); }
