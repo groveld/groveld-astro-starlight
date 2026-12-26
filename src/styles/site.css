@@ -71,6 +71,10 @@ header.header { padding-block: 0; padding-inline-end: var(--sl-nav-pad-x) !impor
 /* De themaknop staat al in de bovenbalk. */
 .sidebar-pane .themaknop { display: none; }
 
+/* De voet staat ook op korte pagina's onderaan het scherm. */
+.main-pane { display: flex; flex-direction: column; min-height: calc(100vh - var(--sl-nav-height) - var(--sl-mobile-toc-height)); }
+.main-pane > main { flex: 1; }
+
 /* Lopende tekst blijft leesbaar; code gebruikt de volle breedte. */
 .sl-markdown-content > :is(p, ul, ol, blockquote, .starlight-aside):not(.notities) { max-width: var(--tekst); }
 
@@ -108,7 +112,7 @@ header.header { padding-block: 0; padding-inline-end: var(--sl-nav-pad-x) !impor
 .content-panel:has(.voorpagina) { padding: 0; }
 .content-panel:has(.voorpagina) > .sl-container { max-width: none; }
 main:has(.voorpagina) { padding: 0; }
-.content-panel:has(.voorpagina) :is(footer, .voet) { margin-inline: max(clamp(1rem, 3vw, 3rem), calc((100% - 110rem) / 2)); }
+.content-panel:has(.voorpagina) footer { margin-inline: max(clamp(1rem, 3vw, 3rem), calc((100% - 110rem) / 2)); }
 
 .opening { background: var(--blauw); color: #fff; padding: clamp(1.5rem, 4vw, 3.5rem) max(clamp(1rem, 3vw, 3rem), calc((100% - 110rem) / 2)); }
 .groet { display: grid; gap: 1rem 3rem; align-items: end; margin-bottom: clamp(1.25rem, 3vw, 2.25rem); }
